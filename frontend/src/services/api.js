@@ -6,7 +6,7 @@ const api = axios.create({
 });
 
 const refreshApi = axios.create({
-    baseURL: "http://localhost:4002/api",
+    baseURL: import.meta.env.VITE_API_URL,
     withCredentials: true,
 });
 
