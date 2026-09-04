@@ -16,9 +16,6 @@ class NoteController {
 
             const { title, content } = req.body;
 
-            if (!title?.trim() || !content?.trim()) {
-                throw new AppError("All fields are required", 400);
-            }
 
             const createdNote = await noteService.createNote(
                 { title, content },
