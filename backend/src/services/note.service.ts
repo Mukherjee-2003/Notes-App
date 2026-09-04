@@ -6,7 +6,15 @@ class NoteService {
     async createNote(data: { title: string; content: string }, user: string) {
         const { title, content } = data;
 
-        const createdNote = await Note.create({ title, content, owner: user });
+        const contentFallBack = content || "";
+
+        const createdNote = new Note({
+            title,
+            content: contentFallBack,
+            owner: user,
+        });
+
+        await createdNote.save();
 
         return createdNote;
     }

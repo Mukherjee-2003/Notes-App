@@ -16,7 +16,14 @@ class NoteController {
 
             const { title, content } = req.body;
 
-            const createdNote = await noteService.createNote(req.body, user);
+            if (!title?.trim() || !content?.trim()) {
+                throw new AppError("All fields are required", 400);
+            }
+
+            const createdNote = await noteService.createNote(
+                { title, content },
+                user,
+            );
 
             return res.status(200).json({
                 success: true,
@@ -56,7 +63,11 @@ class NoteController {
     ) {
         try {
             const user = req.user?._id || null;
-            const noteId = req.params.id;
+            const noteId = req.params.id as string;
+
+            if (!noteId) {
+                throw new AppError("Note not found", 404);
+            }
 
             if (!user) {
                 throw new AppError("User not found", 401);
@@ -89,7 +100,7 @@ class NoteController {
             if (!user) {
                 throw new AppError("User not found", 401);
             }
-            const noteId = req.params.id;
+            const noteId = (req.params.id as string);
 
             if (!noteId) {
                 throw new AppError("Note not found", 404);
@@ -125,7 +136,7 @@ class NoteController {
             if (!user) {
                 throw new AppError("User not found", 401);
             }
-            const noteId = req.params.id;
+            const noteId = (req.params.id as string);
 
             if (!noteId) {
                 throw new AppError("Note not found", 404);
@@ -154,7 +165,7 @@ class NoteController {
     ) {
         try {
             const user = req.user?._id || null;
-            const noteId = req.params.id;
+            const noteId = (req.params.id as string);
 
             if (!user) {
                 throw new AppError("User not found", 401);
