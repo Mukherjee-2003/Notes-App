@@ -3,6 +3,7 @@ import type AuthenticatedRequest from "../types/AuthenticatedRequest.js";
 import AppError from "../utils/AppError.js";
 import authService from "../services/auth.service.js";
 import emailService from "../services/email.service.js";
+import type { CookieOptions } from "express";
 
 class AuthController {
     async register(
@@ -72,9 +73,10 @@ class AuthController {
         const { accessToken, userResponse, refreshToken } =
             await authService.loginUser(req.body);
 
-        const cookieOptions = {
+        const cookieOptions:CookieOptions = {
             httpOnly: true,
             secure: process.env.NODE_ENV === "production",
+            sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
         };
 
         res.cookie("accessToken", accessToken, {
@@ -126,6 +128,7 @@ class AuthController {
         res.clearCookie("accessToken", {
             httpOnly: true,
             secure: process.env.NODE_ENV === "production",
+            sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
         });
         res.clearCookie("refreshToken", {
             httpOnly: true,
@@ -149,9 +152,11 @@ class AuthController {
             const { newAccessToken, newRefreshToken } =
                 await authService.authRefresh(refreshToken);
 
-            const cookieOptions = {
+            const cookieOptions:CookieOptions = {
                 httpOnly: true,
                 secure: process.env.NODE_ENV === "production",
+                sameSite:
+                    process.env.NODE_ENV === "production" ? "none" : "lax",
             };
 
             res.cookie("accessToken", newAccessToken, {
