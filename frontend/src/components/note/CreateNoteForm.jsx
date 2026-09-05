@@ -24,6 +24,7 @@ const CreateNoteForm = ({ setNotes }) => {
 
     const [message, setMessage] = useState(null);
     const [isSubmitting, setIsSubmitting] = useState(false);
+    const [formKey, setFormKey] = useState(0);
 
     function handleChange(e) {
         const { name, value } = e.target;
@@ -50,8 +51,11 @@ const CreateNoteForm = ({ setNotes }) => {
 
                 setFormData({
                     title: "",
-                    content: JSON.parse(JSON.stringify(initialContentState)),
+                    content: initialContentState,
                 });
+
+                setFormKey((prev) => prev + 1);
+
                 setMessage(null);
 
                 showToast(result.message);
@@ -98,6 +102,7 @@ const CreateNoteForm = ({ setNotes }) => {
                 {/* Editor Container Panel */}
                 <div className="min-h-87.5 rounded-xl border border-slate-200 bg-white shadow-sm p-2 focus-within:border-slate-300 focus-within:shadow-md transition-all duration-200">
                     <RichTextEditor
+                    key={formKey}
                         value={formData.content}
                         onContentChange={(content) => {
                             setFormData({
