@@ -50,7 +50,7 @@ const CreateNoteForm = ({ setNotes }) => {
 
                 setFormData({
                     title: "",
-                    content: initialContentState,
+                    content: JSON.parse(JSON.stringify(initialContentState)),
                 });
                 setMessage(null);
 
