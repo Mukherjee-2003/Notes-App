@@ -6,6 +6,7 @@ const AuthProvider = ({ children }) => {
     const [user, setUser] = useState(null);
     const [loading, setLoading] = useState(true);
 
+
     useEffect(() => {
         const getAuth = async () => {
             try {
@@ -160,7 +161,16 @@ const AuthProvider = ({ children }) => {
 
     return (
         <AuthContext.Provider
-            value={{ user, loading, login, logout, register, verifyEmail ,forgotPassword,resetPassword}}
+            value={{
+                user,
+                loading,
+                login,
+                logout,
+                register,
+                verifyEmail,
+                forgotPassword,
+                resetPassword,
+            }}
         >
             {children}
         </AuthContext.Provider>

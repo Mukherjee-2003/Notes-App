@@ -2,6 +2,7 @@ import express from "express";
 import type { Request, Response, NextFunction } from "express";
 import authRouter from "../routes/auth.routes.js";
 import noteRouter from "../routes/note.routes.js";
+import adminRouter from "../routes/admin.routes.js";
 import cookieParser from "cookie-parser";
 import cors from "cors";
 
@@ -21,6 +22,7 @@ app.use(cookieParser());
 
 app.use("/api", authRouter);
 app.use("/api", noteRouter);
+app.use("/api/admin", adminRouter);
 
 app.use((err: any, req: Request, res: Response, next: NextFunction) => {
     console.error(err.stack);

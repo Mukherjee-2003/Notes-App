@@ -12,6 +12,8 @@ import AuthContext from "./context/AuthContext";
 import VerifyEmail from "./pages/VerifyEmail";
 import ForgotPassword from "./pages/ForgotPassword";
 import ResetPassword from "./pages/ResetPassword";
+import AdminRoute from "./components/AdminRoute";
+import AdminDashboard from "./pages/AdminDashboard";
 
 const App = () => {
     const { user, loading } = useContext(AuthContext);
@@ -28,6 +30,15 @@ const App = () => {
                         to={user ? "/dashboard" : "/login"}
                         replace={true}
                     />
+                }
+            />
+
+            <Route
+                path="/admin"
+                element={
+                    <AdminRoute>
+                        <AdminDashboard />
+                    </AdminRoute>
                 }
             />
 

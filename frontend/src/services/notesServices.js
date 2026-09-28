@@ -24,7 +24,6 @@ const createNote = async (formData) => {
     try {
         const response = await api.post("/notes", formData);
 
-        console.log(response.data);
 
         return {
             success: true,
